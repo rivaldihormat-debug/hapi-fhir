@@ -22,6 +22,7 @@ jobs:
         run: |
           mvn -B -pl hapi-fhir-server -am \
             -Dtest=DenyFilterNoMatcherTest \
+            -Dsurefire.failIfNoSpecifiedTests=false \
             -DfailIfNoTests=false \
             -DskipITs \
             -Dmaven.javadoc.skip=true \
