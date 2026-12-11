@@ -18,10 +18,12 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Run target test only
+      - name: Build required modules and run target test
         run: |
-          mvn -B -pl hapi-fhir-server \
+          mvn -B -pl hapi-fhir-server -am \
             -Dtest=DenyFilterNoMatcherTest \
             -DfailIfNoTests=false \
             -DskipITs \
+            -Dmaven.javadoc.skip=true \
+            -Dspotless.check.skip=true \
             test
