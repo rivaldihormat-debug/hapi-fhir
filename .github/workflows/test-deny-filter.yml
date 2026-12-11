@@ -1,0 +1,27 @@
+name: test-deny-filter-no-matcher
+
+on:
+  push:
+    branches: [ "test/deny-filter-no-matcher" ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run target test only
+        run: |
+          mvn -B -pl hapi-fhir-server \
+            -Dtest=DenyFilterNoMatcherTest \
+            -DfailIfNoTests=false \
+            -DskipITs \
+            test
